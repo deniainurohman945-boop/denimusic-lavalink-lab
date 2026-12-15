@@ -1,0 +1,45 @@
+OPTIONAL — metadata LavaSrc. Jangan ubah Railway sebelum tes dasar berhasil.
+Versi dipilih: 4.8.3 (rilis upstream); kompatibilitas 4.3.0 belum diuji live.
+Railway > lavalink > Variables: tambahkan variabel satu per satu (jangan
+menghapus password atau konfigurasi yang sudah ada):
+
+LAVALINK_PLUGINS_0_DEPENDENCY=com.github.topi314.lavasrc:lavasrc-plugin:4.8.3
+PLUGINS_LAVASRC_SOURCES_SPOTIFY=false
+PLUGINS_LAVASRC_SOURCES_APPLEMUSIC=false
+PLUGINS_LAVASRC_SOURCES_DEEZER=false
+PLUGINS_LAVASRC_SOURCES_YOUTUBE=false
+PLUGINS_LAVASRC_SOURCES_YTDLP=false
+PLUGINS_LAVASRC_SPOTIFY_PLAYLISTLOADLIMIT=1
+PLUGINS_LAVASRC_SPOTIFY_ALBUMLOADLIMIT=1
+PLUGINS_LAVASRC_APPLEMUSIC_PLAYLISTLOADLIMIT=1
+PLUGINS_LAVASRC_APPLEMUSIC_ALBUMLOADLIMIT=1
+
+Aktifkan sumber hanya bila punya akses API resmi dan penggunaan metadata
+ini diizinkan oleh penyedia. Spotify (opsional): ubah SPOTIFY=true pada
+PLUGINS_LAVASRC_SOURCES_SPOTIFY, dan tambahkan
+PLUGINS_LAVASRC_SPOTIFY_CLIENTID=<client ID resmi>
+PLUGINS_LAVASRC_SPOTIFY_CLIENTSECRET=<client secret resmi>
+PLUGINS_LAVASRC_SPOTIFY_COUNTRYCODE=ID
+PLUGINS_LAVASRC_SPOTIFY_PREFERPARTNERAPI=false
+Apple Music (opsional): ubah PLUGINS_LAVASRC_SOURCES_APPLEMUSIC=true, tambah
+PLUGINS_LAVASRC_APPLEMUSIC_MEDIAAPITOKEN=<developer token resmi>
+PLUGINS_LAVASRC_APPLEMUSIC_COUNTRYCODE=ID
+Jangan isi placeholder literal. Tidak perlu cookie akun, anonymous token
+endpoint, decryption key, atau plugin YouTube-source. Tidak ada playback
+LavaSrc di aplikasi, hanya loadtracks. Jika akses katalog ditolak, jangan
+bypass; gunakan playlist Audius/Jamendo atau link audio yang kamu miliki.
+Deploy perubahan, periksa log Railway dan /v4/info (dengan Authorization).
+Jika tidak stabil, hapus variabel tambahan, redeploy konfigurasi awal.
+Jika plugin aktif dan kredensial sah, tambahkan di Vercel Production:
+LAVASRC_METADATA_ENABLED=true
+Redeploy. Uji satu link track dahulu. Playlist maksimal 50 judul dari
+hasil yang dikembalikan plugin; sebagian dapat tidak diakses.
+Spotify Personal tier membatasi akses playlist; client credentials saja
+belum tentu bisa membaca playlist. Apple Music perlu developer token valid.
+Integrasi ini tidak mengimplementasikan OAuth pengguna atau MusicKit playback.
+
+Referensi:
+https://github.com/topi314/LavaSrc
+https://github.com/topi314/LavaSrc/releases/tag/4.8.3
+https://lavalink.dev/configuration/config/environment-variables
+https://developer.spotify.com/personal/documentation/web-api/concepts/playlists

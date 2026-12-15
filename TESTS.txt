@@ -1,22 +1,10 @@
-TAP version 13
-# Subtest: mock server, allowlist, safe error paths and metadata
-ok 1 - mock server, allowlist, safe error paths and metadata
-  ---
-  duration_ms: 2.276658
-  type: 'test'
-  ...
-# Subtest: YouTube official metadata only and catalog path restriction
-ok 2 - YouTube official metadata only and catalog path restriction
-  ---
-  duration_ms: 0.913932
-  type: 'test'
-  ...
-1..2
-# tests 2
-# suites 0
-# pass 2
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 57.451289
+Deni Music 3.3 — verification
+- Node v22.16.0: npm test, 10/10 passing (7 prior tests + 3 gateway tests).
+- Local HTTP listener actual demo full body byte equality, HEAD, 206 bytes
+  0-15, 416 out of bounds, invalid/expired signature rejection, unauthorized
+  API and arbitrary URL rejection, catalog search.
+- Vercel bridge 307 and secret absence: mock upstream test.
+- FFmpeg local conversion and ffprobe: AAC, 42.0 seconds for both demo tracks.
+- JS syntax: node --check for app, API and gateway.
+- Not tested: Docker image build, deployed Railway/Vercel, real LavaSrc/API
+  credentials, remote approved audio origin, Safari playback or Dynamic Island.
