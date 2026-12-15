@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {buildContextQueue,asEntry,shuffledUpcomingOrder} from './engine/timeline.js';import {parseLrc} from './engine/parse.js';import {matchTrack,parseLink,gatewayTrack,audiusTrack,jamTrack,unique} from './adapter.js';
+const t={id:'a',title:'Moshi Moshi',artist:'Nozomi Kitay',duration:180};
+test('BitChord recording match',()=>{assert.equal(matchTrack(t,[{...t,id:'x'}])?.id,'x');assert.equal(matchTrack(t,[{...t,title:'Moshi Moshi (Instrumental)'}]),null);assert.equal(matchTrack(t,[{...t,artist:'Unrelated'}]),null)});
+test('BitChord queue preserves manual tracks',()=>{let old=[asEntry(t,'context',null),asEntry({...t,id:'b'},'user',null)];let q=buildContextQueue(old,0,[{...t,id:'c'},{...t,id:'d'}],0,{title:'Test',type:'playlist'});assert.deepEqual(q.timeline.map(x=>x.track.id),['c','b','d']);assert.equal(shuffledUpcomingOrder(['context','user','context'],()=>0)[0],1)});
+test('BitChord LRC parser',()=>{const a=parseLrc('[00:01.00]First\n[00:03.50]Next');assert.equal(a[0].timeMs,1000);assert.equal(a[1].text,'Next')});
+test('YouTube and Spotify parsing',()=>{assert.equal(parseLink('https://music.youtube.com/playlist?list=PL1234567890').params.id,'PL1234567890');assert.equal(parseLink('https://open.spotify.com/track/abc').kind,'metadata');assert.throws(()=>parseLink('javascript:alert(1)'))});
+test('approved gateway only',()=>{assert.ok(gatewayTrack({...t,id:'gateway-nl-demo-a'}).stream.includes('gateway-nl-demo-a'));assert.equal(gatewayTrack({...t,id:'bad'}),null)});
+test('gated Audius rejected',()=>{assert.equal(audiusTrack({...t,user:{name:'a'},is_stream_gated:true}),null);assert.ok(audiusTrack({...t,user:{name:'a'}}))});
+test('Jamendo license validation',()=>{assert.equal(jamTrack({...t,id:'jamendo-1',stream:'https://example.org/audio.mp3',license:'https://example.org/license'}),null);assert.ok(jamTrack({...t,id:'jamendo-1',stream:'https://example.org/audio.mp3',license:'https://creativecommons.org/licenses/by/4.0/'}))});
+test('deduplication',()=>assert.equal(unique([t,t,null]).length,1));
+import {fileMetadata,isAudio,withinLimit,MAX_FILE,localTrack} from './library.js';
+import {sleepDue,countdown,remaining} from './sleep.js';
+test('local filename metadata and matching',()=>{const m=fileMetadata('Nozomi Kitay - Moshi Moshi.mp3');assert.deepEqual(m,{artist:'Nozomi Kitay',title:'Moshi Moshi'});const x=localTrack({id:'local-1',...m,file:{}},()=> 'blob:test');assert.equal(matchTrack(t,[x])?.id,'local-1')});
+test('local file caps and formats',()=>{assert.ok(isAudio({name:'a.mp3',type:''}));assert.ok(!isAudio({name:'a.exe',type:''}));assert.ok(!withinLimit([],{size:MAX_FILE+1}));assert.ok(withinLimit([],{size:1024}))});
+test('sleep deadline and track stop',()=>{assert.ok(sleepDue({deadline:10,afterTrack:null},10));assert.ok(!sleepDue({deadline:10,afterTrack:null},9));assert.ok(sleepDue({deadline:null,afterTrack:'x'},0,true,'x'));assert.ok(!sleepDue({deadline:null,afterTrack:'x'},0,true,'y'));assert.equal(countdown(remaining(65000,0)),'1:05')});

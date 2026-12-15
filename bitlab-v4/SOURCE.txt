@@ -1,0 +1,14 @@
+Deni Music v4.0 Alpha — BitChord Engine Port
+Based on supplied BitChord-main.zip, web source snapshot dated 2026-12-14.
+Upstream: https://github.com/kushagrasinghx/BitChord (GPL-3.0; see LICENSE.txt).
+Original authors retain attribution. Deni port is not endorsed by BitChord or music providers.
+Reused modules (TypeScript source included in source/):
+web/app/src/playback/queue/timeline.ts (only type import path changed),
+web/app/src/data/match/trackMatcher.ts, web/app/src/data/music/types.ts,
+web/app/src/lyrics/parse.ts and model.ts. Compiled ESM in engine/.
+New UI, media player and adapter: index.html, style.css, app.js, adapter.js, sw.js, manifest.webmanifest.
+Rebuild: tsc --target es2022 --module es2022 --strict --skipLibCheck --outDir engine source/*.ts
+Then replace extensionless relative JS import './model' in engine/parse.js with './model.js'.
+No external dependencies in this port. No upstream Apple artwork, fonts, extension, YouTube extraction, Shaka, or native app copied. Original UI is not ported here; this is a focused port of BitChord logic, using Deni's existing API. This distribution is under GPL-3.0. All corresponding source for this frontend is here; existing Deni backend is separately deployed from the user's v3.5 repo. GPL does not license third-party music. No claim of upstream affiliation.
+
+Update v4.1: library.js, sleep.js, app.js, CSS/HTML/SW. IndexedDB library authored for Deni. Sleep timer adapts the deadline/end-of-track design from upstream web/app/src/playback/sleepTimer.ts; no Zustand, fade or original state engine used.
