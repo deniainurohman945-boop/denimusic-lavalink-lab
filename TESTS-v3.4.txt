@@ -1,0 +1,4 @@
+Node v22.16.0. npm test: 13 tests, 13 pass, 0 fail. Gateway HTTP local + mock
+NodeLink verifies authentication, exact approved URL, encoded track, WAV header
+repair, cache deduplication, signed ticket, range 206, invalid range 416.
+No Docker build, browser/iPhone, live NodeLink or Railway/Vercel tested here.
