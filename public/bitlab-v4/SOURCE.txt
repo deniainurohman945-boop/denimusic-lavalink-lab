@@ -10,3 +10,7 @@ New UI, media player and adapter: index.html, style.css, app.js, adapter.js, sw.
 Rebuild: tsc --target es2022 --module es2022 --strict --skipLibCheck --outDir engine source/*.ts
 Then replace extensionless relative JS import './model' in engine/parse.js with './model.js'.
 No external dependencies in this port. No upstream Apple artwork, fonts, extension, YouTube extraction, Shaka, or native app copied. Original UI is not ported here; this is a focused port of BitChord logic, using Deni's existing API. This distribution is under GPL-3.0. All corresponding source for this frontend is here; existing Deni backend is separately deployed from the user's v3.5 repo. GPL does not license third-party music. No claim of upstream affiliation.
+
+Update v4.1: library.js, sleep.js, app.js, CSS/HTML/SW. IndexedDB library authored for Deni. Sleep timer adapts the deadline/end-of-track design from upstream web/app/src/playback/sleepTimer.ts; no Zustand, fade or original state engine used.
+
+Update v4.2: resolver.js uses existing BitChord queries() and matchTrack wrapper; Deni frontend changes in adapter.js, app.js, index.html, sw.js and tests.mjs. Original TypeScript modules unchanged. Direct approved Gateway catalog and NodeLink catalog searched independently. No new stream extraction or provider credentials. GPL-3.0 applies to this distribution.
