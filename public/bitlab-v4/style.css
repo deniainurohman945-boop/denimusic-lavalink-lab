@@ -2,3 +2,5 @@
 #localList .track{flex-wrap:wrap}#localList .track button{font-size:12px;padding:8px;min-height:44px}#localList .track .details{min-width:90px}#sleepSelect{width:100%}#clearQueue{margin-bottom:12px}
 
 .am-panel{background:var(--surface);border-radius:18px;padding:16px;margin:12px 0 22px;scroll-margin-top:90px}.am-panel .actions{justify-content:space-between}.am-panel h2{margin:0}.am-panel iframe{width:100%;border:0;border-radius:8px}.am-panel a{color:var(--accent)}#amForm input{min-width:0;width:100%}
+
+#amPlaylistResults{max-height:520px;overflow:auto;margin-top:12px}.am-result{border-bottom:1px solid #35353e;padding:12px 0}.am-result p{margin:6px 0}.am-result details{margin-top:8px}.am-choice{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;font-size:13px}.am-choice span{overflow-wrap:anywhere;min-width:0}.am-choice button{flex:none}#amPlaylistForm input{min-width:0;width:100%}
