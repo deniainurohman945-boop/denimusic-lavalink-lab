@@ -1,0 +1,12 @@
+CHECKS
+- Node syntax: app-hybrid.js, sw.js and catalog.mjs passed.
+- Chromium DOM simulation: v2 storage compatibility, catalog rendering,
+  playlist resolve with mocked API, gated exclusion, save playlist, unsupported
+  YouTube URL rejection, demo queue, simulated ended event advances track.
+  Browser network navigation is blocked by environment policy. Storage, fetch,
+  secure-context crypto and media play/pause were stubbed; not real playback.
+- Backend unit checks with mocked upstream: valid route and limit, reject
+  unsupported paths and non-Audius resolve URLs.
+- ffprobe: both original demo MP3 files are valid, about 42 seconds each.
+- NOT TESTED: live Audius API, Netlify deployment, actual audio playback,
+  service worker offline behavior, physical iPhone / lock screen / Dynamic Island.
