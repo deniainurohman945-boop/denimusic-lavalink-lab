@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {buildContextQueue,asEntry,shuffledUpcomingOrder} from './engine/timeline.js';import {parseLrc} from './engine/parse.js';import {matchTrack,parseLink,gatewayTrack,audiusTrack,jamTrack,unique} from './adapter.js';
+const t={id:'a',title:'Moshi Moshi',artist:'Nozomi Kitay',duration:180};
+test('BitChord recording match',()=>{assert.equal(matchTrack(t,[{...t,id:'x'}])?.id,'x');assert.equal(matchTrack(t,[{...t,title:'Moshi Moshi (Instrumental)'}]),null);assert.equal(matchTrack(t,[{...t,artist:'Unrelated'}]),null)});
+test('BitChord queue preserves manual tracks',()=>{let old=[asEntry(t,'context',null),asEntry({...t,id:'b'},'user',null)];let q=buildContextQueue(old,0,[{...t,id:'c'},{...t,id:'d'}],0,{title:'Test',type:'playlist'});assert.deepEqual(q.timeline.map(x=>x.track.id),['c','b','d']);assert.equal(shuffledUpcomingOrder(['context','user','context'],()=>0)[0],1)});
+test('BitChord LRC parser',()=>{const a=parseLrc('[00:01.00]First\n[00:03.50]Next');assert.equal(a[0].timeMs,1000);assert.equal(a[1].text,'Next')});
+test('YouTube and Spotify parsing',()=>{assert.equal(parseLink('https://music.youtube.com/playlist?list=PL1234567890').params.id,'PL1234567890');assert.equal(parseLink('https://open.spotify.com/track/abc').kind,'metadata');assert.throws(()=>parseLink('javascript:alert(1)'))});
+test('approved gateway only',()=>{assert.ok(gatewayTrack({...t,id:'gateway-nl-demo-a'}).stream.includes('gateway-nl-demo-a'));assert.equal(gatewayTrack({...t,id:'bad'}),null)});
+test('gated Audius rejected',()=>{assert.equal(audiusTrack({...t,user:{name:'a'},is_stream_gated:true}),null);assert.ok(audiusTrack({...t,user:{name:'a'}}))});
+test('Jamendo license validation',()=>{assert.equal(jamTrack({...t,id:'jamendo-1',stream:'https://example.org/audio.mp3',license:'https://example.org/license'}),null);assert.ok(jamTrack({...t,id:'jamendo-1',stream:'https://example.org/audio.mp3',license:'https://creativecommons.org/licenses/by/4.0/'}))});
+test('deduplication',()=>assert.equal(unique([t,t,null]).length,1));
