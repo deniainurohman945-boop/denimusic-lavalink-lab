@@ -1,0 +1,2 @@
+# Resolver 4.6.1
+Normalize YouTube video titles and uploader suffixes, preserve featuring and version checks, infer artist prefix cautiously when label differs, two distinct searches with one retry on failure, one worker to reduce burst load. Per-row diagnostics. Conservative review instead of forced match. 11 pure fixture checks passed in development harness. Playback, complete 50-item import and API reliability still need device testing.
